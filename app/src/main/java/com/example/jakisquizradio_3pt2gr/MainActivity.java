@@ -1,6 +1,11 @@
 package com.example.jakisquizradio_3pt2gr;
 
 import android.os.Bundle;
+import android.widget.Button;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -8,7 +13,19 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class MainActivity extends AppCompatActivity {
+    private List<Pytanie> pytania;
+    private TextView textViewTresc;
+    private RadioGroup radioGroup;
+    private RadioButton radioButtonA, radioButtonB, radioButtonC, radioButtonD;
+    private RadioButton[] radioButtons;
+    private Button button;
+    private int aktualnePytanie = 0;
+    private int wybranaOdpowiedz = 0;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -20,5 +37,56 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        textViewTresc = findViewById(R.id.textViewTresc);
+        radioGroup = findViewById(R.id.radioGroup);
+        radioButtonA = findViewById(R.id.radioButtonA);
+        radioButtonB = findViewById(R.id.radioButtonB);
+        radioButtonC = findViewById(R.id.radioButtonC);
+        radioButtonD = findViewById(R.id.radioButtonD);
+        button = findViewById(R.id.button);
+
+        radioButtons = new RadioButton[]{radioButtonA, radioButtonB, radioButtonC, radioButtonD};
+
+        utworzPytania();
+        wypelnijWidokPytania(aktualnePytanie);
+
+        button.setOnClickListener(view -> {
+            aktualnePytanie++;
+            if (aktualnePytanie >= pytania.size()) return;
+
+            wypelnijWidokPytania(aktualnePytanie);
+        });
+    }
+
+    private void utworzPytania() {
+        pytania = new ArrayList<>();
+        pytania.add(new Pytanie("System Android powstał w oparciu o: ",
+                "System Windows",
+                "System Linux",
+                "Mac OS",
+                "Został napisany od zera",
+                1));
+        pytania.add(new Pytanie("Kolejne wersje systemu Android mają często: ",
+                "Warzywo",
+                "Owoc",
+                "Ciastko",
+                "Kurczak",
+                2));
+        pytania.add(new Pytanie("W jakim języku nie progrmauje sie aplikacji mobilnych: ",
+                "W Javie",
+                "W Kotlinie",
+                "W Javascript",
+                "W SQL",
+                3));
+    }
+
+    private void wypelnijWidokPytania(int ktorePytanie) {
+        Pytanie aktualnePytanie = pytania.get(ktorePytanie);
+        textViewTresc.setText(aktualnePytanie.getTrescPytania());
+
+        for (int i = 0; i < radioButtons.length; i++) {
+            radioButtons[i].setText(aktualnePytanie.getOdpowiedzi()[i]);
+        }
     }
 }
