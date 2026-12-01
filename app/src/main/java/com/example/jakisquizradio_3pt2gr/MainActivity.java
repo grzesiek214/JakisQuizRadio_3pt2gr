@@ -53,8 +53,6 @@ public class MainActivity extends AppCompatActivity {
 
         button.setOnClickListener(view -> {
             aktualnePytanie++;
-            if (aktualnePytanie >= pytania.size()) return;
-
             wypelnijWidokPytania(aktualnePytanie);
         });
     }
@@ -82,11 +80,30 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void wypelnijWidokPytania(int ktorePytanie) {
+        if (aktualnePytanie >= pytania.size()) return;
+
         Pytanie aktualnePytanie = pytania.get(ktorePytanie);
         textViewTresc.setText(aktualnePytanie.getTrescPytania());
 
         for (int i = 0; i < radioButtons.length; i++) {
             radioButtons[i].setText(aktualnePytanie.getOdpowiedzi()[i]);
+        }
+    }
+
+    private void sprawdzOdpowiedz(int aktualnePytanie) {
+        if (aktualnePytanie >= pytania.size()) return;
+
+        for (int i = 0; i < radioButtons.length; i++) {
+            if (radioButtons[i].isChecked()) {
+                wybranaOdpowiedz = i;
+                break;
+            }
+        }
+
+        if (wybranaOdpowiedz == pytania.get(aktualnePytanie).getPoprawnaOdpowiedz()) {
+            Toast.makeText(this, "Bravo!", Toast.LENGTH_SHORT).show();
+        } else {
+            Toast.makeText(this, "Zła odpowiedż", Toast.LENGTH_SHORT).show();
         }
     }
 }
