@@ -6,7 +6,7 @@ public class Pytanie {
     private int poprawnaOdpowiedz;
     private boolean czyPoprawnieOdpowiedziano;
 
-    public Pytanie(String trescPytania, String odpA, String odpB, String odpD, String odpC, int poprawnaOdpowiedz) {
+    public Pytanie(String trescPytania, String odpA, String odpB, String odpC, String odpD, int poprawnaOdpowiedz) {
         this.trescPytania = trescPytania;
         odpowiedzi = new String[] {
                 odpA,
@@ -31,5 +31,9 @@ public class Pytanie {
 
     public boolean isCzyPoprawnieOdpowiedziano() {
         return czyPoprawnieOdpowiedziano;
+    }
+
+    public void setCzyPoprawnieOdpowiedziano(boolean czyPoprawnieOdpowiedziano) {
+        this.czyPoprawnieOdpowiedziano = czyPoprawnieOdpowiedziano;
     }
 }

@@ -5,7 +5,6 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:foregroundTint="#FF0000"
     android:orientation="vertical"
     tools:context=".MainActivity">
 
@@ -14,7 +13,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="24sp"
-        android:text="Hello World!"
+        android:text="Pytanie"
         android:textAlignment="center"
         android:textSize="30sp" />
 
@@ -29,6 +28,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_margin="5dp"
+            app:buttonTint="#2196F3"
             android:text="RadioButton"
             android:textSize="18sp" />
 
@@ -37,7 +37,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_margin="5dp"
-            android:checked="false"
+            app:buttonTint="#2196F3"
             android:text="RadioButton"
             android:textSize="18sp" />
 
@@ -46,6 +46,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_margin="5dp"
+            app:buttonTint="#2196F3"
             android:text="RadioButton"
             android:textSize="18sp" />
 
@@ -54,6 +55,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_margin="5dp"
+            app:buttonTint="#2196F3"
             android:text="RadioButton"
             android:textSize="18sp" />
 

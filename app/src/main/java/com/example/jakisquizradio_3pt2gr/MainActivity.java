@@ -24,7 +24,6 @@ public class MainActivity extends AppCompatActivity {
     private RadioButton[] radioButtons;
     private Button button;
     private int aktualnePytanie = 0;
-    private int wybranaOdpowiedz = 0;
 
 
     @Override
@@ -52,8 +51,11 @@ public class MainActivity extends AppCompatActivity {
         wypelnijWidokPytania(aktualnePytanie);
 
         button.setOnClickListener(view -> {
+            sprawdzOdpowiedz(aktualnePytanie);
+            Toast.makeText(this, ""+radioGroup.getCheckedRadioButtonId()+"\n"+R.id.radioButtonA, Toast.LENGTH_SHORT).show();
             aktualnePytanie++;
             wypelnijWidokPytania(aktualnePytanie);
+            radioGroup.clearCheck();
         });
     }
 
@@ -90,20 +92,30 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    private void sprawdzOdpowiedz(int aktualnePytanie) {
-        if (aktualnePytanie >= pytania.size()) return;
+    private boolean sprawdzOdpowiedz(int ktorePytanie) {
+        int zaznaczonaOdpowiedz = -1;
 
-        for (int i = 0; i < radioButtons.length; i++) {
-            if (radioButtons[i].isChecked()) {
-                wybranaOdpowiedz = i;
-                break;
-            }
+//        for (int i = 0; i < radioButtons.length; i++) {
+//            if (radioGroup.getCheckedRadioButtonId() == radioButtons[i].getId()) {
+//                zaznaczonaOdpowiedz = 0;
+//                break;
+//            }
+//        }
+
+        if (radioGroup.getCheckedRadioButtonId() == R.id.radioButtonA) {
+            zaznaczonaOdpowiedz = 0;
+        } else if (radioGroup.getCheckedRadioButtonId() == R.id.radioButtonB) {
+            zaznaczonaOdpowiedz = 1;
+        } else if (radioGroup.getCheckedRadioButtonId() == R.id.radioButtonC) {
+            zaznaczonaOdpowiedz = 2;
+        } else if (radioGroup.getCheckedRadioButtonId() == R.id.radioButtonD) {
+            zaznaczonaOdpowiedz = 3;
         }
 
-        if (wybranaOdpowiedz == pytania.get(aktualnePytanie).getPoprawnaOdpowiedz()) {
-            Toast.makeText(this, "Bravo!", Toast.LENGTH_SHORT).show();
-        } else {
-            Toast.makeText(this, "Zła odpowiedż", Toast.LENGTH_SHORT).show();
-        }
+        Pytanie pytanie = pytania.get(aktualnePytanie);
+
+        boolean czyPoprawnie = zaznaczonaOdpowiedz == pytanie.getPoprawnaOdpowiedz();
+        pytanie.setCzyPoprawnieOdpowiedziano(czyPoprawnie);
+        return czyPoprawnie;
     }
 }
