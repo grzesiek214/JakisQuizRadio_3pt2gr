@@ -12,16 +12,24 @@
         android:id="@+id/textViewTresc"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="24sp"
+        android:layout_margin="20sp"
         android:text="Pytanie"
         android:textAlignment="center"
         android:textSize="30sp" />
+
+    <TextView
+        android:id="@+id/textViewPunkty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAlignment="center"
+        android:textSize="25sp"
+        android:text="" />
 
     <RadioGroup
         android:id="@+id/radioGroup"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="20dp">
+        android:layout_margin="15dp">
 
         <RadioButton
             android:id="@+id/radioButtonA"
@@ -76,7 +84,7 @@
             android:backgroundTint="#2196F3"
             android:paddingHorizontal="30dp"
             android:paddingVertical="15dp"
-            android:text="Odpowiedz"
+            android:text="Dalej"
             android:textSize="25sp" />
     </LinearLayout>
 

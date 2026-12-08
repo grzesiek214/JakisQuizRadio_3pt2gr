@@ -1,5 +1,9 @@
 package com.example.jakisquizradio_3pt2gr;
 
+import static android.view.View.INVISIBLE;
+import static android.view.View.VISIBLE;
+
+import android.graphics.Color;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.RadioButton;
@@ -19,11 +23,14 @@ import java.util.List;
 public class MainActivity extends AppCompatActivity {
     private List<Pytanie> pytania;
     private TextView textViewTresc;
+    private TextView textViewPunkty;
     private RadioGroup radioGroup;
     private RadioButton radioButtonA, radioButtonB, radioButtonC, radioButtonD;
     private RadioButton[] radioButtons;
     private Button button;
     private int aktualnePytanie = 0;
+    private int liczbaPunktow = 0;
+    private boolean czyZakonczono = false;
 
 
     @Override
@@ -38,6 +45,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         textViewTresc = findViewById(R.id.textViewTresc);
+        textViewPunkty = findViewById(R.id.textViewPunkty);
         radioGroup = findViewById(R.id.radioGroup);
         radioButtonA = findViewById(R.id.radioButtonA);
         radioButtonB = findViewById(R.id.radioButtonB);
@@ -51,11 +59,47 @@ public class MainActivity extends AppCompatActivity {
         wypelnijWidokPytania(aktualnePytanie);
 
         button.setOnClickListener(view -> {
-            sprawdzOdpowiedz(aktualnePytanie);
-            Toast.makeText(this, ""+radioGroup.getCheckedRadioButtonId()+"\n"+R.id.radioButtonA, Toast.LENGTH_SHORT).show();
-            aktualnePytanie++;
+            if (czyZakonczono) {
+                aktualnePytanie++;
+                if (aktualnePytanie >= pytania.size()) {
+                    aktualnePytanie = 0;
+                }
+                zresetujPrzyciski();
+
+                button.setText("Dalej");
+                radioGroup.setVisibility(VISIBLE);
+                textViewPunkty.setText("");
+                Pytanie pytanie = pytania.get(aktualnePytanie);
+                radioGroup.check(radioButtons[pytanie.getWybranaOpd()].getId());
+
+                if (sprawdzOdpowiedz(aktualnePytanie)) {
+                    radioButtons[pytanie.getWybranaOpd()].setBackgroundColor(Color.GREEN);
+                } else {
+                    radioButtons[pytanie.getWybranaOpd()].setBackgroundColor(Color.RED);
+                }
+            } else {
+                if (aktualnePytanie >= pytania.size()) {
+                    return;
+                }
+
+                if (sprawdzOdpowiedz(aktualnePytanie)) {
+                    Toast.makeText(this, "Bravo!", Toast.LENGTH_SHORT).show();
+                    liczbaPunktow++;
+                } else {
+                    Toast.makeText(this, "Schlecht!", Toast.LENGTH_SHORT).show();
+                }
+
+                radioGroup.clearCheck();
+                aktualnePytanie++;
+                if (aktualnePytanie >= pytania.size()) {
+                    wyswietlPodsumowanie();
+                    czyZakonczono = true;
+                    aktualnePytanie = 0;
+                    return;
+                }
+            }
+
             wypelnijWidokPytania(aktualnePytanie);
-            radioGroup.clearCheck();
         });
     }
 
@@ -82,8 +126,6 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void wypelnijWidokPytania(int ktorePytanie) {
-        if (aktualnePytanie >= pytania.size()) return;
-
         Pytanie aktualnePytanie = pytania.get(ktorePytanie);
         textViewTresc.setText(aktualnePytanie.getTrescPytania());
 
@@ -93,29 +135,33 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private boolean sprawdzOdpowiedz(int ktorePytanie) {
-        int zaznaczonaOdpowiedz = -1;
-
-//        for (int i = 0; i < radioButtons.length; i++) {
-//            if (radioGroup.getCheckedRadioButtonId() == radioButtons[i].getId()) {
-//                zaznaczonaOdpowiedz = 0;
-//                break;
-//            }
-//        }
-
-        if (radioGroup.getCheckedRadioButtonId() == R.id.radioButtonA) {
-            zaznaczonaOdpowiedz = 0;
-        } else if (radioGroup.getCheckedRadioButtonId() == R.id.radioButtonB) {
-            zaznaczonaOdpowiedz = 1;
-        } else if (radioGroup.getCheckedRadioButtonId() == R.id.radioButtonC) {
-            zaznaczonaOdpowiedz = 2;
-        } else if (radioGroup.getCheckedRadioButtonId() == R.id.radioButtonD) {
-            zaznaczonaOdpowiedz = 3;
+        for (int i = 0; i < radioButtons.length; i++) {
+            if (radioButtons[i].isChecked()) {
+                Pytanie pytanie = pytania.get(ktorePytanie);
+                pytanie.setWybranaOpd(i);
+                return pytanie.sprawdzOdpowiedz(i);
+            }
         }
+        return false;
+    }
 
-        Pytanie pytanie = pytania.get(aktualnePytanie);
+    private void wyswietlPodsumowanie() {
+        textViewTresc.setText("Podsumowanie");
+        textViewPunkty.setText(liczbaPunktow + "/" + pytania.size());
+        radioGroup.setVisibility(INVISIBLE);
+        zablokujRadioButtony();
+        button.setText("Sprawdz odpowiedź");
+    }
 
-        boolean czyPoprawnie = zaznaczonaOdpowiedz == pytanie.getPoprawnaOdpowiedz();
-        pytanie.setCzyPoprawnieOdpowiedziano(czyPoprawnie);
-        return czyPoprawnie;
+    private void zablokujRadioButtony() {
+        for (RadioButton radioButton : radioButtons) {
+            radioButton.setEnabled(false);
+        }
+    }
+
+    private void zresetujPrzyciski() {
+        for (RadioButton radioButton : radioButtons) {
+            radioButton.setBackgroundColor(Color.TRANSPARENT);
+        }
     }
 }
