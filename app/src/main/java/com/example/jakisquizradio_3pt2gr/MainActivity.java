@@ -13,6 +13,7 @@ import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.ColorUtils;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -31,6 +32,7 @@ public class MainActivity extends AppCompatActivity {
     private int aktualnePytanie = 0;
     private int liczbaPunktow = 0;
     private boolean czyZakonczono = false;
+    private boolean czyOdpowiedziano = false;
 
 
     @Override
@@ -69,25 +71,16 @@ public class MainActivity extends AppCompatActivity {
                 button.setText("Dalej");
                 radioGroup.setVisibility(VISIBLE);
                 textViewPunkty.setText("");
-                Pytanie pytanie = pytania.get(aktualnePytanie);
-                radioGroup.check(radioButtons[pytanie.getWybranaOpd()].getId());
 
-                if (sprawdzOdpowiedz(aktualnePytanie)) {
-                    radioButtons[pytanie.getWybranaOpd()].setBackgroundColor(Color.GREEN);
-                } else {
-                    radioButtons[pytanie.getWybranaOpd()].setBackgroundColor(Color.RED);
-                }
+                wyswietlPodgladPytania();
             } else {
                 if (aktualnePytanie >= pytania.size()) {
                     return;
                 }
 
-                if (sprawdzOdpowiedz(aktualnePytanie)) {
-                    Toast.makeText(this, "Bravo!", Toast.LENGTH_SHORT).show();
-                    liczbaPunktow++;
-                } else {
-                    Toast.makeText(this, "Schlecht!", Toast.LENGTH_SHORT).show();
-                }
+                wyswietlOdpowiedz();
+
+                if (!czyOdpowiedziano) return;
 
                 radioGroup.clearCheck();
                 aktualnePytanie++;
@@ -135,13 +128,17 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private boolean sprawdzOdpowiedz(int ktorePytanie) {
+        Pytanie pytanie = pytania.get(ktorePytanie);
+
         for (int i = 0; i < radioButtons.length; i++) {
             if (radioButtons[i].isChecked()) {
-                Pytanie pytanie = pytania.get(ktorePytanie);
                 pytanie.setWybranaOpd(i);
+                czyOdpowiedziano = true;
                 return pytanie.sprawdzOdpowiedz(i);
             }
         }
+
+        czyOdpowiedziano = false;
         return false;
     }
 
@@ -162,6 +159,26 @@ public class MainActivity extends AppCompatActivity {
     private void zresetujPrzyciski() {
         for (RadioButton radioButton : radioButtons) {
             radioButton.setBackgroundColor(Color.TRANSPARENT);
+        }
+    }
+
+    private void wyswietlOdpowiedz() {
+        if (sprawdzOdpowiedz(aktualnePytanie)) {
+            Toast.makeText(this, "Bravo!", Toast.LENGTH_SHORT).show();
+            liczbaPunktow++;
+        } else if (czyOdpowiedziano) {
+            Toast.makeText(this, "Schlecht!", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void wyswietlPodgladPytania() {
+        Pytanie pytanie = pytania.get(aktualnePytanie);
+        radioGroup.check(radioButtons[pytanie.getWybranaOpd()].getId());
+
+        if (sprawdzOdpowiedz(aktualnePytanie)) {
+            radioButtons[pytanie.getWybranaOpd()].setBackgroundColor(ColorUtils.setAlphaComponent(Color.GREEN, 170));
+        } else {
+            radioButtons[pytanie.getWybranaOpd()].setBackgroundColor(ColorUtils.setAlphaComponent(Color.RED, 170));
         }
     }
 }
